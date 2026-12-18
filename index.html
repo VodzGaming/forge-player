@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Forge Player</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="A music player for the songs on your phone and the songs you made on Suno. Play, organise and download them in one place.">
+<meta name="theme-color" content="#14100d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Forge">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 6.2v11.6a.9.9 0 0 0 1.4.75L15 12.75a.9.9 0 0 0 0-1.5L6.4 5.45A.9.9 0 0 0 5 6.2z"/><rect x="16.5" y="5" width="2.6" height="14" rx="1"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 6.2v11.6a.9.9 0 0 1-1.4.75L9 12.75a.9.9 0 0 1 0-1.5l8.6-5.8A.9.9 0 0 1 19 6.2z"/><rect x="4.9" y="5" width="2.6" height="14" rx="1"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3.5v11m0 0-4.5-4.5m4.5 4.5 4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.5c2 0 3.2 1 4.3 2.6l2.4 4.8C14.3 16 15.5 17 17.5 17H21M3 17h3.5c1.3 0 2.3-.5 3.1-1.3M14.4 8.3C15.2 7.5 16.2 7 17.5 7H21m-2.5-2.5L21 7l-2.5 2.5m0 5L21 17l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 0 1 3-3h13m-3-3 3 3-3 3M20 13v2a3 3 0 0 1-3 3H4m3 3-3-3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11m0-11-11 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient></defs>
+      <circle cx="32" cy="32" r="29" fill="#241a14" stroke="#4a382c" stroke-width="2"/>
+      <path d="M36 13v24M36 13l10 5v7l-10-4M36 37l-6-4-6 4 6 4z" fill="none" stroke="url(#lg)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M15 45h34v3.5c-3 1-6 1.4-8 1.5l-1.4 4.5H24.4L23 50c-3-.2-6-1-8-2.4z" fill="#6b574b"/>
+    </svg>
+    <h1>Forge Player</h1>
+  </div>
+  <button id="installBtn" class="btn sm" hidden>Install app</button>
+</header>
+
+<div id="iosTip" class="tip" hidden>
+  <span>Install it: tap <b>Share</b>, then <b>Add to Home Screen</b>.</span>
+  <button id="iosTipX" class="icb" aria-label="Dismiss"><svg class="ic"><use href="#i-x"/></svg></button>
+</div>
+
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button role="tab" id="tab-library" aria-controls="library" aria-selected="true">Library <span class="count" id="libCount"></span></button>
+  <button role="tab" id="tab-suno" aria-controls="suno" aria-selected="false">Suno <span class="count" id="sunoCount"></span></button>
+</nav>
+
+<main>
+  <section id="library" role="tabpanel" aria-labelledby="tab-library">
+    <div class="adds">
+      <button id="linkFolder" class="btn primary" hidden>Link music folder</button>
+      <button id="addFolder" class="btn" hidden>Add a folder</button>
+      <button id="addFiles" class="btn">Add songs</button>
+      <input type="file" id="fileIn" multiple accept="audio/*,.mp3,.m4a,.aac,.flac,.ogg,.opus,.wav" hidden>
+      <input type="file" id="dirIn" webkitdirectory multiple hidden>
+    </div>
+    <ul id="folders" class="folders"></ul>
+    <p id="scan" class="status" role="status" hidden></p>
+
+    <div id="libTools">
+      <div class="tools">
+        <input id="search" type="search" placeholder="Search" aria-label="Search" autocomplete="off">
+        <select id="sort" aria-label="Sort by">
+          <option value="title">Title</option>
+          <option value="artist">Artist</option>
+          <option value="recent">Recently added</option>
+        </select>
+      </div>
+      <div class="chips" role="group" aria-label="Show">
+        <button data-f="all" aria-pressed="true">All</button>
+        <button data-f="phone" aria-pressed="false">From phone</button>
+        <button data-f="suno" aria-pressed="false">Suno</button>
+      </div>
+      <div class="playall">
+        <button id="playAll" class="btn sm"><svg class="ic"><use href="#i-play"/></svg>Play all</button>
+        <button id="shuffleAll" class="btn sm"><svg class="ic"><use href="#i-shuffle"/></svg>Shuffle</button>
+        <span id="shown" class="dim"></span>
+      </div>
+    </div>
+
+    <ul id="list" class="tracks"></ul>
+
+    <div id="empty" class="empty" hidden>
+      <svg viewBox="0 0 512 420" aria-hidden="true">
+        <defs>
+          <linearGradient id="em" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset=".6" stop-color="#ff7a2e"/><stop offset="1" stop-color="#e8481b"/></linearGradient>
+          <linearGradient id="iron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5e4c41"/><stop offset="1" stop-color="#2a211c"/></linearGradient>
+          <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
+        </defs>
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M290 40v170M290 40l78 38v50l-78-32M290 210l-44-28-44 28 44 28z" stroke="#ff7a2e" stroke-width="26" opacity=".7" filter="url(#gl)"/>
+          <path d="M290 40v170M290 40l78 38v50l-78-32M290 210l-44-28-44 28 44 28z" stroke="url(#em)" stroke-width="18"/>
+        </g>
+        <g fill="#ffb25a"><circle cx="396" cy="40" r="6"/><circle cx="148" cy="110" r="5"/><circle cx="410" cy="180" r="4"/><circle cx="128" cy="200" r="4"/><circle cx="360" cy="14" r="3"/></g>
+        <path d="M84 282q46-8 80-16h258v32c-26 9-56 13-76 15l-13 40 42 12v26H170v-26l42-12-13-40c-36-3-82-14-115-31z" fill="url(#iron)" stroke="#6b574b" stroke-width="3"/>
+        <path d="M168 268h252" stroke="#ffb25a" stroke-opacity=".55" stroke-width="3"/>
+      </svg>
+      <h2>No music yet</h2>
+      <p class="dim">Add the songs on your phone, or paste your Suno song links in the Suno tab.</p>
+    </div>
+
+    <p id="storage" class="foot dim"></p>
+  </section>
+
+  <section id="suno" role="tabpanel" aria-labelledby="tab-suno" hidden>
+    <form id="sunoForm" class="paste">
+      <label for="sunoIn"><b>Add your Suno songs</b><span class="dim">Paste one link or a whole list. Put a song's name before its link on the same line and the app will use it as the title.</span></label>
+      <textarea id="sunoIn" rows="4" placeholder="Ember of the Forge https://suno.com/song/…"></textarea>
+      <div class="row">
+        <button class="btn primary" type="submit">Add songs</button>
+        <button class="btn" type="button" id="sunoPaste">Paste from clipboard</button>
+      </div>
+      <div id="sunoMsg" class="msg" role="status"></div>
+    </form>
+
+    <div class="row between head">
+      <h2>Your Suno songs</h2>
+      <div class="row">
+        <button id="dlAll" class="btn sm"><svg class="ic"><use href="#i-down"/></svg>Download all</button>
+        <button id="copyLinks" class="btn sm">Copy list</button>
+      </div>
+    </div>
+    <ul id="sunoList" class="tracks"></ul>
+    <p id="sunoEmpty" class="dim" hidden>No Suno songs yet. Paste a link above.</p>
+
+    <details class="help">
+      <summary>How to get your Suno song links</summary>
+      <ol>
+        <li><b>Easiest:</b> open <b>suno.com</b> in your phone's browser, go to your Library, long-press a song's title and choose <b>Copy link</b>. Paste it here.</li>
+        <li>On a song's page, copy the address from the browser bar. It looks like <code>suno.com/song/1a2b3c4d-…</code>.</li>
+        <li>On Android, once Forge Player is installed, you can tap <b>Share</b> on a song link and pick <b>Forge Player</b>.</li>
+        <li>Short links (<code>suno.com/s/…</code>) hide the song's ID. Open one, then copy the full address it lands on.</li>
+      </ol>
+      <p><b>If the in-app download is blocked:</b> tap the download button and the MP3 opens in your browser. On Android tap <b>⋮ → Download</b>; on iPhone tap <b>Share → Save to Files</b>. Suno's own menu (<b>⋯ → Download → MP3 Audio</b>) works too. Then add the file in the Library tab.</p>
+      <p class="dim">Paid Suno plans can also download WAV files from Suno itself. This app gets the MP3.</p>
+    </details>
+  </section>
+</main>
+
+<div id="mini" class="mini" hidden>
+  <div class="mbar"><i id="mprog"></i></div>
+  <button id="openSheet" class="mopen" aria-label="Open player">
+    <span id="mart" class="art"></span>
+    <span class="meta"><b id="mtitle"></b><small id="martist"></small></span>
+  </button>
+  <button id="mplay" class="icb" aria-label="Play"><svg class="ic"><use href="#i-play"/></svg></button>
+  <button id="mnext" class="icb" aria-label="Next song"><svg class="ic"><use href="#i-next"/></svg></button>
+</div>
+
+<div id="sheet" class="sheet" role="dialog" aria-label="Now playing" hidden>
+  <div id="sbg" class="sbg"></div>
+  <header>
+    <button id="closeSheet" class="icb" aria-label="Close player"><svg class="ic"><use href="#i-chev"/></svg></button>
+    <span class="dim">Now playing</span>
+    <button id="smore" class="icb" aria-label="Song options"><svg class="ic"><use href="#i-more"/></svg></button>
+  </header>
+  <div id="sart" class="bigart"></div>
+  <div class="smeta"><h2 id="stitle"></h2><p id="sartist" class="dim"></p></div>
+  <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="Seek">
+  <div class="times"><span id="tcur">0:00</span><span id="tdur">0:00</span></div>
+  <div class="ctrls">
+    <button id="shuf" class="icb" aria-label="Shuffle" aria-pressed="false"><svg class="ic"><use href="#i-shuffle"/></svg></button>
+    <button id="prev" class="icb lg" aria-label="Previous song"><svg class="ic"><use href="#i-prev"/></svg></button>
+    <button id="play" class="icb xl" aria-label="Play"><svg class="ic"><use href="#i-play"/></svg></button>
+    <button id="next" class="icb lg" aria-label="Next song"><svg class="ic"><use href="#i-next"/></svg></button>
+    <button id="rep" class="icb" aria-label="Repeat: off" aria-pressed="false"><svg class="ic"><use href="#i-repeat"/></svg><i id="rep1" hidden>1</i></button>
+  </div>
+</div>
+
+<dialog id="menu" class="menu">
+  <form method="dialog">
+    <h3 id="menuTitle"></h3>
+    <div id="menuBtns" class="menubtns"></div>
+    <button value="" class="btn ghost">Cancel</button>
+  </form>
+</dialog>
+
+<dialog id="ren" class="menu">
+  <form id="renForm" method="dialog">
+    <h3>Edit song details</h3>
+    <label class="fld">Title<input id="renTitle" maxlength="120" autocomplete="off"></label>
+    <label class="fld">Artist<input id="renArtist" maxlength="120" autocomplete="off"></label>
+    <div class="row end">
+      <button value="ok" class="btn primary">Save</button>
+      <button type="button" id="renCancel" class="btn ghost">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<audio id="au" preload="metadata"></audio>
+<script src="app.js"></script>
+</body>
+</html>
